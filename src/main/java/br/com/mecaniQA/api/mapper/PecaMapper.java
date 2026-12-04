@@ -26,7 +26,8 @@ public class PecaMapper implements ResultSetMapper<Peca> {
         peca.setPrecoCusto(rs.getObject("preco_custo", Double.class));
         peca.setPrecoVenda(rs.getObject("preco_venda", Double.class));
         peca.setDataCadastro(paraLocalDateTime(rs.getTimestamp("data_cadastro")));
-        peca.setUltimaAtualizacao(paraLocalDateTime(rs.getTimestamp("ultima_atualizacao")));
+        peca.setUltimaAtualizacao(
+                paraLocalDateTime(rs.getTimestamp("ultima_atualizacao")));
         peca.setTamanho(rs.getString("tamanho"));
         peca.setCor(rs.getString("cor"));
 

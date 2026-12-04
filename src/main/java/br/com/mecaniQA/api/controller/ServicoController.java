@@ -39,7 +39,8 @@ public class ServicoController {
     public ResponseEntity<?> cadastrar(@RequestBody ServicoRequest request) {
         try {
             ServicoResponse criado = service.cadastrar(request);
-            return ResponseEntity.created(URI.create("/servicos/" + criado.codigo())).body(criado);
+            URI local = URI.create("/servicos/" + criado.codigo());
+            return ResponseEntity.created(local).body(criado);
         } catch (DadosInvalidosException e) {
             return erro(HttpStatus.BAD_REQUEST, e);
         } catch (PersistenciaException e) {

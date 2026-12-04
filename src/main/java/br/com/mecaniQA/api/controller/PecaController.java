@@ -40,7 +40,8 @@ public class PecaController {
     public ResponseEntity<?> cadastrar(@RequestBody PecaRequest request) {
         try {
             PecaResponse criado = service.cadastrar(request);
-            return ResponseEntity.created(URI.create("/pecas/" + criado.codigo())).body(criado);
+            URI local = URI.create("/pecas/" + criado.codigo());
+            return ResponseEntity.created(local).body(criado);
         } catch (DadosInvalidosException e) {
             return erro(HttpStatus.BAD_REQUEST, e);
         } catch (CodigoBarrasDuplicadoException e) {

@@ -33,9 +33,10 @@ public class PecaService {
         validar(request);
         if (repository.existsByCodigoBarras(request.codigoBarras(), null)) {
             throw new CodigoBarrasDuplicadoException(
-                    "Já existe uma peça com o código de barras " + request.codigoBarras());
+                    "Já existe uma peça com o código de barras "
+                    + request.codigoBarras());
         }
-        LocalDateTime agora = LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
+        LocalDateTime agora = agora();
         Peca peca = new Peca();
         copiarDados(request, peca);
         peca.setDataCadastro(agora);
@@ -59,7 +60,7 @@ public class PecaService {
                     "Já existe outra peça com o código de barras " + request.codigoBarras());
         }
         copiarDados(request, peca);
-        peca.setUltimaAtualizacao(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS));
+        peca.setUltimaAtualizacao(agora());
         return paraResponse(repository.update(peca));
     }
 
@@ -92,7 +93,8 @@ public class PecaService {
             throw new DadosInvalidosException("O preço de custo deve ser maior que zero");
         }
         if (r.precoVenda() == null || r.precoVenda() < r.precoCusto()) {
-            throw new DadosInvalidosException("O preço de venda não pode ser menor que o preço de custo");
+            throw new DadosInvalidosException(
+                    "O preço de venda não pode ser menor que o preço de custo");
         }
         converterCategoria(r.categoria());
     }
@@ -126,6 +128,10 @@ public class PecaService {
         return new PecaResponse(p.getCodigo(), p.getCodigoBarras(), p.getFornecedor(), p.getQuantidadeEstoque(),
                 p.getPrecoCusto(), p.getPrecoVenda(), arredondar(margem), arredondar(valorEstoque),
                 p.getTamanho(), p.getCor(), p.getCategoria(), p.getDataCadastro(), p.getUltimaAtualizacao());
+    }
+
+    private static LocalDateTime agora() {
+        return LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS);
     }
 
     private static double arredondar(double valor) {

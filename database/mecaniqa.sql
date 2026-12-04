@@ -34,7 +34,8 @@ CREATE TABLE peca (
     CONSTRAINT uk_peca_codigo_barras UNIQUE (codigo_barras),
     CONSTRAINT ck_peca_estoque CHECK (quantidade_estoque >= 0),
     CONSTRAINT ck_peca_precos CHECK (preco_custo > 0 AND preco_venda >= preco_custo),
-    CONSTRAINT ck_peca_categoria CHECK (categoria IN ('MOTOR', 'SUSPENSAO', 'FREIOS', 'ELETRICA', 'ACESSORIOS'))
+    CONSTRAINT ck_peca_categoria CHECK (categoria IN
+        ('MOTOR', 'SUSPENSAO', 'FREIOS', 'ELETRICA', 'ACESSORIOS'))
 ) ENGINE = InnoDB;
 
 CREATE TABLE servico (
