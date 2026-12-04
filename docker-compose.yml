@@ -1,0 +1,17 @@
+# Sobe o MySQL ja com o script do banco aplicado: docker compose up -d
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mecaniqa-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mecaniqa
+      TZ: America/Bahia
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/mecaniqa.sql:/docker-entrypoint-initdb.d/01-mecaniqa.sql:ro
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
